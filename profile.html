@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Profile — HomeNest</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">HN</div>
+        <div>
+          <div style="font-weight:700">HomeNest</div>
+          <div class="small muted">Your account</div>
+        </div>
+      </div>
+      <nav>
+        <a href="listings.html">Listings</a>
+        <a href="index.html">Home</a>
+      </nav>
+    </header>
+
+    <!-- Profile Info -->
+    <div class="form-card">
+      <h2 id="profileName">Guest</h2>
+      <form id="profileForm">
+        <div style="margin-bottom:10px"><input id="pf_name" class="input" placeholder="Name"/></div>
+        <div style="margin-bottom:10px"><input id="pf_email" class="input" placeholder="Email"/></div>
+        <div style="margin-bottom:10px"><input id="pf_phone" class="input" placeholder="Phone"/></div>
+        <div style="display:flex;gap:12px">
+          <button class="btn btn-primary" type="submit">Save</button>
+          <button class="btn btn-outline" onclick="localStorage.removeItem('site_user');location.reload();return false">Sign Out</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- My Posted Properties -->
+    <div class="form-card">
+      <h3>My Posted Properties</h3>
+      <div id="myProperties" class="properties">
+        <div class="small muted">No properties posted yet.</div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Past Transactions</h3>
+      <div class="small muted">No past transactions in demo.</div>
+    </div>
+
+  </div>
+
+<script src="main.js"></script>
+<script>
+window.onload = function() {
+  // Load profile
+  const user = JSON.parse(localStorage.getItem('site_user')) || {};
+  if(user.name) {
+    document.getElementById('profileName').innerText = user.name;
+    document.getElementById('pf_name').value = user.name;
+    document.getElementById('pf_email').value = user.email || '';
+    document.getElementById('pf_phone').value = user.phone || '';
+  }
+
+  // Save profile
+  document.getElementById('profileForm').onsubmit = function(e){
+    e.preventDefault();
+    const data = {
+      name: document.getElementById('pf_name').value,
+      email: document.getElementById('pf_email').value,
+      phone: document.getElementById('pf_phone').value
+    };
+    localStorage.setItem('site_user', JSON.stringify(data));
+    document.getElementById('profileName').innerText = data.name;
+    alert('Profile saved!');
+  }
+
+  // Load user's posted properties
+  const myPropertiesContainer = document.getElementById('myProperties');
+  const allProperties = JSON.parse(localStorage.getItem('properties')) || [];
+  myPropertiesContainer.innerHTML = '';
+  if(allProperties.length === 0){
+    myPropertiesContainer.innerHTML = '<div class="small muted">No properties posted yet.</div>';
+  } else {
+    allProperties.forEach(prop => {
+      const card = document.createElement('div');
+      card.className = 'property-card';
+      card.innerHTML = `
+        <img src="${prop.images[0] || 'property1.jpg'}" alt="${prop.title}">
+        <h4>${prop.title}</h4>
+        <p>${prop.bhk}, ${prop.area} sqft</p>
+        <div class="features">
+          ${prop.desc ? prop.desc.split(',').map(f=>`<span>${f.trim()}</span>`).join('') : ''}
+        </div>
+        <div class="actions">
+          <button class="btn btn-outline" onclick="editProperty('${prop.title}')">Edit</button>
+        </div>
+      `;
+      myPropertiesContainer.appendChild(card);
+    });
+  }
+}
+
+// Optional: Edit function placeholder
+function editProperty(title){
+  alert('Edit functionality coming soon for: ' + title);
+}
+</script>
+</body>
+</html>

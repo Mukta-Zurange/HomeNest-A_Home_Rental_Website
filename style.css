@@ -1,0 +1,228 @@
+/* style.css - laptop-first responsive */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root{
+  --bg: #f7fbff;
+  --card: #ffffff;
+  --accent: #00aaff;      /* sky blue */
+  --accent-2: #ff6f61;    /* coral */
+  --muted: #6b7280;
+  --glass: rgba(255,255,255,0.6);
+  --shadow: 0 8px 24px rgba(12, 32, 63, 0.08);
+  --radius: 12px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Poppins',system-ui,Segoe UI,Roboto,Helvetica,Arial;
+  background:linear-gradient(180deg,#f0f8ff 0%, #ffffff 60%);
+  color:#103044;
+  -webkit-font-smoothing:antialiased;
+}
+
+.container{
+  width:1100px;
+  max-width:94%;
+  margin:36px auto;
+}
+
+/* Header */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding:18px 24px;
+  background:linear-gradient(90deg, rgba(0,170,255,0.08), rgba(255,111,97,0.03));
+  border-radius:14px;
+  box-shadow:var(--shadow);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{
+  height:48px;width:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;
+  box-shadow:0 6px 18px rgba(0,170,255,0.12), inset 0 -6px 12px rgba(0,0,0,0.06);
+}
+.header nav{display:flex;gap:16px;align-items:center}
+.header a{color:var(--muted);text-decoration:none;font-weight:600}
+.header .cta{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;box-shadow:0 6px 16px rgba(0,170,255,0.12)}
+
+.search-card{
+  margin-top:22px;
+  background:var(--card);
+  padding:18px;border-radius:12px;box-shadow:var(--shadow);
+  display:flex;gap:12px;align-items:center;
+}
+.search-card select, .search-card input{
+  padding:12px 14px;border-radius:10px;border:1px solid #e6eef8;background:transparent;font-weight:600;
+  outline:none;min-width:180px;
+}
+.search-card .btn-search{
+  margin-left:auto;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;border:none;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,170,255,0.12);
+}
+
+/* Main layout */
+.grid{
+  display:grid;
+  grid-template-columns:320px 1fr;
+  gap:20px;
+  margin-top:20px;
+}
+
+/* Filters (left) */
+.filters{
+  background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow);
+}
+.filter-group{margin-bottom:16px}
+.filter-group h4{margin:0 0 8px 0;color:var(--muted);font-size:14px}
+.range{display:flex;align-items:center;gap:8px}
+.checkbox{display:flex;gap:8px;align-items:center;margin:6px 0}
+
+/* Listing (right) */
+.listing{
+  display:flex;flex-direction:column;gap:14px;
+}
+.prop-card{
+  display:flex;gap:12px;background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(16,48,68,0.04);align-items:center;
+}
+.prop-card img{width:220px;height:140px;border-radius:8px;object-fit:cover}
+.prop-info{flex:1}
+.prop-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.price{font-size:20px;font-weight:800;color:var(--accent)}
+.small{font-size:13px;color:var(--muted)}
+.feature-pill{display:inline-block;background:linear-gradient(90deg, rgba(0,170,255,0.06), rgba(255,111,97,0.02));padding:6px 10px;border-radius:999px;margin-right:8px;font-weight:600}
+
+/* Footer actions */
+.actions{display:flex;gap:10px;margin-top:8px}
+.btn{padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+.btn-outline{background:transparent;border:1px solid #d9eaf8;color:var(--muted)}
+.btn-primary{background:var(--accent);color:white;box-shadow:0 8px 18px rgba(0,170,255,0.12)}
+
+/* Forms */
+.form-card{background:var(--card);padding:24px;border-radius:12px;box-shadow:var(--shadow);max-width:720px;margin:18px auto}
+.form-row{display:flex;gap:12px}
+.input{width:100%;padding:12px;border-radius:10px;border:1px solid #e6eef8;outline:none;font-weight:600}
+
+/* Responsive tweaks */
+@media (max-width:980px){
+  .grid{grid-template-columns:1fr;}.brand .logo{height:42px;width:42px}
+  .prop-card img{width:140px;height:100px}
+}
+
+/* Tiny helpers */
+.muted{color:var(--muted)}
+.center{text-align:center}
+.small-note{font-size:13px;color:#526070}
+/* Featured Properties on Home Page */
+.properties{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:14px;
+  justify-content:center;
+}
+
+.property-card{
+  background:var(--card);
+  padding:14px;
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(16,48,68,0.04);
+  width:220px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:0.3s;
+}
+
+.property-card:hover{
+  transform:translateY(-3px);
+}
+
+.property-card img{
+  width:100%;
+  height:140px;
+  border-radius:10px;
+  object-fit:cover;
+}
+
+.property-card h4{
+  margin:6px 0 4px 0;
+  font-size:16px;
+  font-weight:700;
+  color:#103044;
+}
+
+.property-card p{
+  margin:0;
+  font-size:14px;
+  color:var(--muted);
+}
+
+.property-card .features{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:6px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.property-card button{
+  margin-top:6px;
+  padding:8px 12px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:13px;
+  transition:0.3s;
+}
+
+.property-card button:hover{
+  transform:translateY(-2px);
+}
+
+/* Specific button colors */
+.property-card button.add-shortlist{
+  background:var(--accent);
+  color:white;
+  box-shadow:0 6px 16px rgba(0,170,255,0.12);
+}
+
+.property-card button.agreement{
+  background:var(--accent-2);
+  color:white;
+  box-shadow:0 6px 16px rgba(255,111,97,0.12);
+}
+
+/* Responsive tweaks for home page property cards */
+@media (max-width:980px){
+  .properties{
+    justify-content:center;
+  }
+  .property-card{
+    width:160px;
+    padding:10px;
+  }
+  .property-card img{
+    height:100px;
+  }
+  .property-card h4{
+    font-size:14px;
+  }
+  .property-card p{
+    font-size:12px;
+  }
+  .property-card .features{
+    font-size:11px;
+  }
+  .property-card button{
+    font-size:12px;
+    padding:6px 10px;
+  }
+}
+

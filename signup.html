@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sign Up — HomeNest</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">HN</div>
+        <div><div style="font-weight:700">HomeNest</div></div>
+      </div>
+      <nav>
+        <a href="signin.html">Sign In</a>
+        <a class="cta" href="listings.html">Explore</a>
+      </nav>
+    </header>
+
+    <div class="form-card">
+      <h2>Create an account</h2>
+      <form id="signupForm">
+        <div style="margin-bottom:12px">
+          <input id="su_name" class="input" placeholder="Name (e.g. Sanika Deokar)" required />
+        </div>
+        <div style="margin-bottom:12px">
+          <input id="su_email" class="input" placeholder="Email" required />
+        </div>
+        <div style="margin-bottom:12px">
+          <input id="su_phone" class="input" placeholder="Phone (optional)" />
+        </div>
+        <div style="margin-bottom:12px">
+          <input id="su_pwd" class="input" placeholder="Password" type="password" required />
+        </div>
+        <div style="display:flex;gap:12px">
+          <button class="btn btn-primary" type="submit">Sign Up</button>
+          <a class="btn btn-outline" href="signin.html">Have account?</a>
+        </div>
+      </form>
+    </div>
+
+  </div>
+<script src="main.js"></script>
+</body>
+</html>

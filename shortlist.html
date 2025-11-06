@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shortlist — HomeNest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header / Navigation -->
+  <header class="header">
+    <div class="brand">
+      <div class="logo">HN</div>
+      <div>
+        <div style="font-weight:700">HomeNest</div>
+        <div class="small-note small muted">Your shortlisted properties</div>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rental.html">Rental</a>
+      <a href="shortlist.html">Shortlist</a>
+      <a href="agreement.html">Agreement</a>
+    </nav>
+  </header>
+
+  <!-- Shortlist Title -->
+  <div class="form-card">
+    <h2>My Shortlist</h2>
+    <p class="small muted">All properties you have added to your shortlist will appear below.</p>
+
+    <!-- Properties Container -->
+    <div id="shortlistContainer" class="properties"></div>
+  </div>
+
+</div>
+
+<script src="main.js"></script>
+<script>
+window.onload = function() {
+    const shortlistContainer = document.getElementById('shortlistContainer');
+    const shortlist = JSON.parse(localStorage.getItem('shortlist') || '[]');
+
+    if(shortlist.length === 0){
+        shortlistContainer.innerHTML = '<div class="small muted center">No properties shortlisted yet. Go to Listings to add.</div>';
+        return;
+    }
+
+    shortlistContainer.innerHTML = shortlist.map(p => `
+        <div class="property-card">
+            <img src="${p.img}" alt="${p.title}">
+            <h4>${p.title}</h4>
+            <p class="small muted">${p.area || ''} • ${p.areaSize || ''} • ${p.baths || ''} baths</p>
+            <div class="features">
+              <span>🏠 WiFi</span>
+              <span>🚗 Parking</span>
+            </div>
+            <div class="actions">
+              <button class="add-shortlist" onclick="viewDetails(${p.id || 0})">View Property</button>
+              <button class="agreement" onclick="removeFromShortlist(${p.id || 0})">Remove</button>
+            </div>
+        </div>
+    `).join('');
+};
+</script>
+
+</body>
+</html>

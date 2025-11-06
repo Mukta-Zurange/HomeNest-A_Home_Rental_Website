@@ -1,0 +1,122 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Home —HomeNest</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header / Navigation -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo">HN</div>
+        <div>
+          <div style="font-weight:700">HomeNest</div>
+          <div class="small-note small muted">Find rentals near you</div>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="listings.html">Rental</a>
+        <a href="shortlist.html">Shortlist</a>
+        <a href="agreement.html">Agreement</a>
+        <a class="js-account" href="signin.html">Sign In</a>
+        <a href="signup.html">Sign Up</a>
+      </nav>
+    </header>
+
+    <!-- Search Card -->
+    <div class="search-card">
+      <form id="searchForm" style="display:flex;align-items:center;width:100%">
+        <input id="locality" placeholder="Search localities (e.g. Pune, Kothrud)" />
+        <select id="bhk">
+          <option value="">BHK</option>
+          <option>1 RK</option>
+          <option>1 BHK</option>
+          <option>2 BHK</option>
+          <option>3 BHK</option>
+        </select>
+        <select id="ptype">
+          <option value="">Property Type</option>
+          <option>Apartment</option>
+          <option>Full House</option>
+          <option>Land/Plot</option>
+        </select>
+        <button class="btn-search" type="submit">Search</button>
+      </form>
+    </div>
+
+    <!-- Featured Rentals + Why BrightRent -->
+    <div style="margin-top:18px; display:flex;gap:18px; align-items:flex-start;">
+      <div style="flex:1">
+        <div class="form-card">
+          <h3 style="margin-top:0">Featured Rentals</h3>
+          <p class="small muted">Curated list for teachers and students — safe neighbourhoods & good commute.</p>
+          <!-- Property Cards -->
+          <div class="properties">
+            <div class="property-card">
+              <img src="property1.jpeg" alt="Property 1">
+              <h4>Property 1</h4>
+              <p>2 BHK, 1200 sqft</p>
+              <div class="features">
+                <span>🏠 WiFi</span>
+                <span>🚗 Parking</span>
+              </div>
+              <button onclick="addToShortlist('Property 1')">Add to Shortlist</button>
+              <button onclick="goToAgreement()">Rental Agreement</button>
+            </div>
+            <div class="property-card">
+              <img src="property2.jpeg" alt="Property 2">
+              <h4>Property 2</h4>
+              <p>3 BHK, 1500 sqft</p>
+              <div class="features">
+                <span>🏠 Security</span>
+                <span>💡 Electricity</span>
+              </div>
+              <button onclick="addToShortlist('Property 2')">Add to Shortlist</button>
+              <button onclick="goToAgreement()">Rental Agreement</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:14px">
+            <a href="listings.html" class="btn btn-primary">View Listings</a>
+            <a href="signup.html" class="btn btn-outline">Create Account</a>
+          </div>
+        </div>
+      </div>
+      <aside style="width:360px">
+        <div class="form-card">
+          <h4 style="margin:0">Why HomeNest?</h4>
+          <ul class="small muted" style="padding-left:18px;margin-top:10px">
+            <li>Verified listings daily</li>
+            <li>Easy rent & agreement flow</li>
+            <li>Local support & documentation</li>
+          </ul>
+          <div style="margin-top:14px" class="center">
+            <a href="listings.html" class="btn btn-primary">Start Renting</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    function addToShortlist(property) {
+        let list = JSON.parse(localStorage.getItem('shortlist')) || [];
+        if(!list.includes(property)) {
+            list.push(property);
+            localStorage.setItem('shortlist', JSON.stringify(list));
+            alert(property + " added to shortlist!");
+        } else {
+            alert(property + " is already in shortlist.");
+        }
+    }
+
+    function goToAgreement() {
+        window.location.href = "agreement.html";
+    }
+  </script>
+</body>
+</html>

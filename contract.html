@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Contract Details — HomeNest</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header"><div class="brand"><div class="logo">HN</div><div><div style="font-weight:700">HomeNest</div></div></div><nav><a href="witness2.html">Back</a></nav></header>
+
+    <div class="form-card">
+      <h2>Contract Details</h2>
+      <form onsubmit="saveContract(event)" style="max-width:900px">
+        <div style="margin-bottom:12px">
+          <input id="c_address" class="input" placeholder="Property Address" required />
+        </div>
+        <div style="display:flex;gap:12px;margin-bottom:12px">
+          <input id="c_rent" class="input" placeholder="Rent (monthly)" required />
+          <input id="c_deposit" class="input" placeholder="Deposit" />
+        </div>
+        <div style="display:flex;gap:12px;margin-bottom:12px">
+          <input id="c_start" class="input" type="date" required />
+          <input id="c_duration" class="input" placeholder="Duration (months)" required />
+        </div>
+        <div style="margin-bottom:12px">
+          <textarea id="c_clauses" class="input" placeholder="Clauses / Notes" style="height:120px"></textarea>
+        </div>
+        <div style="display:flex;gap:12px">
+          <button class="btn btn-primary" type="submit">Save & Review Agreement</button>
+          <a class="btn btn-outline" href="agreement.html">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<script>
+function saveContract(e){
+  e.preventDefault();
+  const data = {
+    address: document.getElementById('c_address').value.trim(),
+    rent: document.getElementById('c_rent').value.trim(),
+    deposit: document.getElementById('c_deposit').value.trim(),
+    start: document.getElementById('c_start').value,
+    duration: document.getElementById('c_duration').value.trim(),
+    clauses: document.getElementById('c_clauses').value.trim()
+  };
+  localStorage.setItem('agreement_contract', JSON.stringify(data));
+  window.location = 'agreement.html';
+}
+</script>
+<script src="main.js"></script>
+</body>
+</html>

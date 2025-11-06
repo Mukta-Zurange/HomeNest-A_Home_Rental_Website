@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Tenant Details — HomeNest</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header"><div class="brand"><div class="logo">HN</div><div><div style="font-weight:700">HomeNest</div></div></div><nav><a href="landlord.html">Back</a></nav></header>
+
+    <div class="form-card">
+      <h2>Tenant Details</h2>
+      <form onsubmit="saveTenant(event)" style="max-width:900px">
+        <div style="display:flex;gap:12px;margin-bottom:12px">
+          <input id="tn_name" class="input" placeholder="Name (as per Aadhar)" required />
+          <input id="tn_phone" class="input" placeholder="Phone" required />
+        </div>
+        <div style="display:flex;gap:12px;margin-bottom:12px">
+          <input id="tn_aadhar" class="input" placeholder="Aadhar Number (12 digits)" required />
+          <input id="tn_pan" class="input" placeholder="PAN (optional)" />
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:12px">
+          <button class="btn btn-primary" type="submit">Save & Continue</button>
+          <a class="btn btn-outline" href="wit1.html">Skip</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<script>
+function saveTenant(e){
+  e.preventDefault();
+  const data = {
+    name: document.getElementById('tn_name').value.trim(),
+    phone: document.getElementById('tn_phone').value.trim(),
+    aadhar: document.getElementById('tn_aadhar').value.trim()
+  };
+  localStorage.setItem('agreement_tenant', JSON.stringify(data));
+  window.location = 'wit1.html';
+}
+</script>
+<script src="main.js"></script>
+</body>
+</html>

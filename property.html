@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Property — HomeNest</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand"><div class="logo">HN</div><div><div style="font-weight:700">HomeNest</div></div></div>
+      <nav><a href="listings.html">Back to Listings</a><a class="cta" href="payment.html">Proceed to Pay</a></nav>
+    </header>
+
+    <div class="form-card">
+      <div style="display:flex;gap:18px">
+        <img src="https://picsum.photos/seed/p1/1000/700" style="width:380px;height:260px;border-radius:10px;object-fit:cover" />
+        <div style="flex:1">
+          <h2 id="pd_title">Loading...</h2>
+          <div id="pd_price" class="price">—</div>
+          <div class="small muted" id="pd_area">—</div>
+          <p id="pd_desc" style="margin-top:12px" class="small muted"></p>
+          <div style="margin-top:16px" class="actions">
+            <button class="btn btn-outline" onclick="window.location='listings.html'">Back</button>
+            <button class="btn btn-primary" onclick="window.location='payment.html'">Get Owner Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card" style="margin-top:18px">
+      <h3>Terms & Location</h3>
+      <p class="small muted">This demo page shows contract flow and payment. Use 'Proceed to Pay' to continue.</p>
+    </div>
+
+  </div>
+<script src="main.js"></script>
+</body>
+</html>

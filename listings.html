@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Listings — HomeNest</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">HN</div>
+        <div><div style="font-weight:700">HomeNest</div><div class="small muted">Rentals & PG</div></div>
+      </div>
+      <nav>
+        <a class="js-account" href="signin.html">Sign In</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </header>
+
+    <div class="search-card">
+      <form id="searchForm" style="display:flex;align-items:center;width:100%">
+        <input id="locality" placeholder="Search localities" />
+        <select id="bhk">
+          <option value="">BHK</option>
+          <option>1 RK</option>
+          <option>1 BHK</option>
+          <option>2 BHK</option>
+          <option>3 BHK</option>
+        </select>
+        <select id="ptype">
+          <option value="">Property Type</option>
+          <option>Apartment</option>
+          <option>Full House</option>
+          <option>Land/Plot</option>
+        </select>
+        <button class="btn-search" type="submit">Search</button>
+      </form>
+    </div>
+
+    <div class="grid">
+      <aside class="filters">
+        <div class="filter-group">
+          <h4>Price Range</h4>
+          <div class="range">
+            <input class="input" placeholder="Min (₹)" />
+            <input class="input" placeholder="Max (₹)" />
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Furnishing</h4>
+          <div class="checkbox"><input type="checkbox" id="f1"><label for="f1">Furnished</label></div>
+          <div class="checkbox"><input type="checkbox" id="f2"><label for="f2">Semi-furnished</label></div>
+          <div class="checkbox"><input type="checkbox" id="f3"><label for="f3">Unfurnished</label></div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Property Status</h4>
+          <div class="checkbox"><input type="checkbox"><label>Ready</label></div>
+          <div class="checkbox"><input type="checkbox"><label>Under construction</label></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <button class="btn btn-primary" onclick="window.location='listings.html'">Apply</button>
+          <button class="btn btn-outline" onclick="window.location='index.html'">Reset</button>
+        </div>
+      </aside>
+
+      <main class="listing">
+        <div id="listingContainer"></div>
+      </main>
+    </div>
+
+  </div>
+<script src="main.js"></script>
+</body>
+</html>
